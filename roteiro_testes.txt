@@ -1,0 +1,91 @@
+ROTEIRO DE TESTES — SISTEMA CLÍNICA VIDA+
+
+OBJETIVO
+Verificar se as funcionalidades principais do Sistema Clínica Vida+
+produzem os resultados esperados, utilizando dados fictícios.
+
+DADOS DE TESTE
+Paciente 1:
+    Nome: Ana Souza
+    Idade: 21
+    Telefone: (67) 99999-1111
+
+Paciente 2:
+    Nome: Bruno Lima
+    Idade: 45
+    Telefone: (67) 99999-2222
+
+Paciente 3:
+    Nome: Carla Mendes
+    Idade: 60
+    Telefone: (67) 99999-3333
+
+CASO DE TESTE 1 — CADASTRO
+INÍCIO
+    Limpar os dados anteriores
+    Cadastrar Ana, Bruno e Carla
+    Verificar se existem três pacientes cadastrados
+    Verificar se nome, idade e telefone foram armazenados
+    Tentar cadastrar paciente com idade zero
+    Verificar se o cadastro inválido foi recusado
+FIM
+
+CASO DE TESTE 2 — ESTATÍSTICAS
+INÍCIO
+    Calcular a média das idades
+    Esperado: 42 anos
+    Identificar o paciente mais novo
+    Esperado: Ana Souza, 21 anos
+    Identificar o paciente mais velho
+    Esperado: Carla Mendes, 60 anos
+    Limpar a lista
+    Calcular a média novamente
+    Esperado: zero pacientes e média igual a zero
+FIM
+
+CASO DE TESTE 3 — BUSCA
+INÍCIO
+    Cadastrar Ana Souza e Bruno Lima
+    Pesquisar "ana souza"
+    Esperado: encontrar Ana Souza
+    Pesquisar "Paciente Inexistente"
+    Esperado: informar que não foi encontrado
+FIM
+
+CASO DE TESTE 4 — LISTAGEM
+INÍCIO
+    Cadastrar Ana Souza e Bruno Lima
+    Solicitar a listagem de pacientes
+    Verificar se os dois nomes aparecem
+FIM
+
+CASO DE TESTE 5 — REGRAS LÓGICAS
+INÍCIO
+    Gerar todas as combinações de A, B, C e D
+    Calcular a expressão da consulta normal:
+        (A E B E C) OU (B E C E D)
+    Calcular a expressão da emergência:
+        C E (B OU D)
+    Contar os resultados verdadeiros
+    Esperado:
+        Consulta normal: 3 situações
+        Emergência: 6 situações
+FIM
+
+CASO DE TESTE 6 — SITUAÇÃO PRÁTICA
+INÍCIO
+    Atribuir A = F, B = V, C = V e D = F
+    Avaliar a consulta normal
+    Esperado: paciente não pode ser atendido
+    Avaliar a emergência
+    Esperado: paciente pode ser atendido
+FIM
+
+CRITÉRIO DE APROVAÇÃO
+O teste é aprovado quando o resultado obtido corresponde ao resultado
+esperado. Ao final, registrar a quantidade de testes aprovados e falhos.
+
+OBSERVAÇÃO
+Os dados são fictícios e utilizados somente para testar o programa.
+O roteiro descreve os procedimentos em pseudocódigo. O arquivo
+testes_clinica.py contém a implementação executável desses testes.
